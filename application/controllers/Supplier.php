@@ -94,10 +94,14 @@ class Supplier extends CI_Controller {
 
     //delete 
     public function Delete(){
+       if($this->session->userdata('user_login_access') != False) {
        $id      =  $this->input->get('id');
        $data['supplier']   = $this->supplier_model->DeleteSupplierID($id);
        echo "Successfully Deleted";
        redirect(base_url().'supplier/view','refresh');
+       } else {
+            redirect(base_url(), 'refresh');
+       }
     } 
 
 
